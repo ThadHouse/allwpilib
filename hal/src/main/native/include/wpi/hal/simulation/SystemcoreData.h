@@ -90,6 +90,13 @@ void HALSIM_CancelSystemcoreCPUUtilizationCallback(int32_t uid);
 double HALSIM_GetSystemcoreCPUUtilization(void);
 void HALSIM_SetSystemcoreCPUUtilization(double cpuUtilization);
 
+int32_t HALSIM_RegisterSystemcoreThrottledCallback(HAL_NotifyCallback callback,
+                                                   void* param,
+                                                   HAL_Bool initialNotify);
+void HALSIM_CancelSystemcoreThrottledCallback(int32_t uid);
+int64_t HALSIM_GetSystemcoreThrottled(void);
+void HALSIM_SetSystemcoreThrottled(int64_t throttled);
+
 int32_t HALSIM_RegisterSystemcoreRAMAvailableCallback(
     HAL_NotifyCallback callback, void* param, HAL_Bool initialNotify);
 void HALSIM_CancelSystemcoreRAMAvailableCallback(int32_t uid);

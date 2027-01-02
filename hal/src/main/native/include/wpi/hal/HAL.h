@@ -122,6 +122,15 @@ int32_t HAL_GetBrownoutCount(int32_t* status);
 double HAL_GetCPUUtilization(int32_t* status);
 
 /**
+ * Gets the latest Systemcore throttling state.
+ *
+ * @param[out] status the error code, or 0 for success
+ * @return 1 if throttled, 0 if unthrottled or awaiting the first reading,
+ *     or -1 if the system server encountered an exception
+ */
+int64_t HAL_GetThrottled(int32_t* status);
+
+/**
  * Gets the amount of RAM currently available.
  *
  * @param[out] status the error code, or 0 for success

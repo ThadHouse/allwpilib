@@ -298,6 +298,37 @@ public final class SystemcoreSim {
   }
 
   /**
+   * Register a callback to be run whenever the throttling state changes.
+   *
+   * @param callback the callback
+   * @param initialNotify whether to call the callback with the initial state
+   * @return the {@link CallbackStore} object associated with this callback.
+   */
+  public static CallbackStore registerThrottledCallback(
+      NotifyCallback callback, boolean initialNotify) {
+    int uid = SystemcoreDataJNI.registerThrottledCallback(callback, initialNotify);
+    return new CallbackStore(uid, SystemcoreDataJNI::cancelThrottledCallback);
+  }
+
+  /**
+   * Get the throttling state.
+   *
+   * @return 1 if throttled, 0 if unthrottled, or -1 for a system server error
+   */
+  public static long getThrottled() {
+    return SystemcoreDataJNI.getThrottled();
+  }
+
+  /**
+   * Set the throttling state.
+   *
+   * @param throttled 1 if throttled, 0 if unthrottled, or -1 for a system server error
+   */
+  public static void setThrottled(long throttled) {
+    SystemcoreDataJNI.setThrottled(throttled);
+  }
+
+  /**
    * Register a callback to be run whenever the available RAM changes.
    *
    * @param callback the callback

@@ -30,6 +30,7 @@ void SystemcoreData::ResetData() {
     mode.Reset(HAL_CAN_BUS_MODE_CLASSIC);
   }
   cpuUtilization.Reset(0.0);
+  throttled.Reset(0);
   ramAvailable.Reset(kDefaultRAMAvailable);
   storageAvailable.Reset(kDefaultStorageAvailable);
   brownoutCount.Reset(0);
@@ -95,6 +96,7 @@ DEFINE_CAPI(double, BrownoutRecoveryVoltage, brownoutRecoveryVoltage)
 DEFINE_CAPI(double, CPUTemp, cpuTemp)
 DEFINE_CAPI(int32_t, TeamNumber, teamNumber)
 DEFINE_CAPI(double, CPUUtilization, cpuUtilization)
+DEFINE_CAPI(int64_t, Throttled, throttled)
 DEFINE_CAPI(int64_t, RAMAvailable, ramAvailable)
 DEFINE_CAPI(int64_t, StorageAvailable, storageAvailable)
 DEFINE_CAPI(int32_t, BrownoutCount, brownoutCount)
@@ -161,6 +163,7 @@ void HALSIM_RegisterSystemcoreAllCallbacks(HAL_NotifyCallback callback,
   REGISTER(brownoutRecoveryVoltage);
   REGISTER(cpuTemp);
   REGISTER(cpuUtilization);
+  REGISTER(throttled);
   REGISTER(ramAvailable);
   REGISTER(storageAvailable);
   REGISTER(brownoutCount);

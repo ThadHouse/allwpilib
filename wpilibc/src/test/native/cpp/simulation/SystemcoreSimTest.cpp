@@ -209,6 +209,22 @@ TEST_CASE("SystemcoreSimTest SetCPUUtilization", "[wpilibc][simulation]") {
   CHECK(CPU_UTILIZATION == RobotController::GetCPUUtilization());
 }
 
+TEST_CASE("SystemcoreSimTest SetThrottled", "[wpilibc][simulation]") {
+  SystemcoreSim::ResetData();
+
+  LongCallback callback;
+  auto cbHandle =
+      SystemcoreSim::RegisterThrottledCallback(callback.GetCallback(), true);
+  CHECK(callback.WasTriggered());
+  CHECK(callback.GetLastValue() == 0);
+  for (int64_t state : {1, -1, 0}) {
+    SystemcoreSim::SetThrottled(state);
+    CHECK(callback.GetLastValue() == state);
+    CHECK(SystemcoreSim::GetThrottled() == state);
+    CHECK(RobotController::GetThrottled() == state);
+  }
+}
+
 TEST_CASE("SystemcoreSimTest SetRAMAvailable", "[wpilibc][simulation]") {
   SystemcoreSim::ResetData();
 

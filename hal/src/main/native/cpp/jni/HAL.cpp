@@ -195,6 +195,21 @@ Java_org_wpilib_hardware_hal_HAL_getCPUUtilization
 
 /*
  * Class:     org_wpilib_hardware_hal_HAL
+ * Method:    getThrottled
+ * Signature: ()J
+ */
+JNIEXPORT jlong JNICALL
+Java_org_wpilib_hardware_hal_HAL_getThrottled
+  (JNIEnv* env, jclass)
+{
+  int32_t status = 0;
+  int64_t val = HAL_GetThrottled(&status);
+  CheckStatus(env, status);
+  return val;
+}
+
+/*
+ * Class:     org_wpilib_hardware_hal_HAL
  * Method:    getRAMAvailable
  * Signature: ()J
  */

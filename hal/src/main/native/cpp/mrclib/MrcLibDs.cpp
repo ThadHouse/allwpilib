@@ -9,6 +9,7 @@
 #include <exception>
 #include <format>
 #include <span>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -21,6 +22,7 @@
 #include "mrclib/MrcString.hpp"
 #include "mrclib/Reporting.h"
 #include "wpi/hal/DashboardOpMode.hpp"
+#include "wpi/hal/DriverStation.hpp"
 #include "wpi/hal/Errors.h"
 #include "wpi/hal/cpp/MrcLibAlert.hpp"
 #include "wpi/util/EventVector.hpp"
@@ -724,11 +726,38 @@ int32_t MrcLibDsImpl::writeDisplayAnsi(const struct WPI_String* line) {
   return MRC_DsCommsControl_WriteAnsi(&mrcLine);
 }
 
+static void ReportUsageStatus(MRC_Status status, std::string_view location,
+                              std::string_view key) {
+  std::string_view message;
+  switch (status) {
+    case MRC_STATUS_SUCCESS:
+      return;
+    case MRC_STATUS_VALUE_TRUNCATED:
+      message = "Value was truncated to fit the 32-byte UTF-8 limit";
+      break;
+    case MRC_STATUS_PARAMETER_OUT_OF_RANGE:
+      message = "Key exceeds the 64-byte UTF-8 limit";
+      break;
+    case MRC_STATUS_INVALID_PARAMETER:
+      message =
+          "Invalid version name. Use a nonempty name without '/' and "
+          "avoid the reserved key '31/0/Robot Controller'";
+      break;
+    default:
+      message = "Unexpected mrclib reporting status";
+      break;
+  }
+  SendError(status < 0, status, std::format("{} (key '{}')", message, key),
+            location, "", true);
+}
+
 void MrcLibDsImpl::reportUsage(const struct WPI_String* resource,
                                const struct WPI_String* data) {
   MRC_String mrcResource = WPIStringToMRCString(resource);
   MRC_String mrcData = WPIStringToMRCString(data);
-  MRC_Reporting_ReportUsage(&mrcResource, &mrcData);
+  auto status = MRC_Reporting_ReportUsage(&mrcResource, &mrcData);
+  ReportUsageStatus(status, "HAL_ReportUsage",
+                    mrclib::to_string_view(&mrcResource));
 }
 
 int32_t MrcLibDsImpl::publishCanVersion(uint8_t busId, uint32_t deviceId,
@@ -736,20 +765,33 @@ int32_t MrcLibDsImpl::publishCanVersion(uint8_t busId, uint32_t deviceId,
                                         const struct WPI_String* version) {
   MRC_String mrcName = WPIStringToMRCString(name);
   MRC_String mrcVersion = WPIStringToMRCString(version);
-  return MRC_Reporting_PublishCanVersion(busId, deviceId, &mrcName,
-                                         &mrcVersion);
+  auto status =
+      MRC_Reporting_PublishCanVersion(busId, deviceId, &mrcName, &mrcVersion);
+  if (status != MRC_STATUS_SUCCESS) {
+    ReportUsageStatus(status, "HAL_PublishCanVersion",
+                      std::format("{}/{}/{}", busId, deviceId,
+                                  mrclib::to_string_view(&mrcName)));
+  }
+  return status;
 }
 
 int32_t MrcLibDsImpl::publishVersion(const struct WPI_String* name,
                                      const struct WPI_String* version) {
   MRC_String mrcName = WPIStringToMRCString(name);
   MRC_String mrcVersion = WPIStringToMRCString(version);
-  return MRC_Reporting_PublishVersion(&mrcName, &mrcVersion);
+  auto status = MRC_Reporting_PublishVersion(&mrcName, &mrcVersion);
+  if (status != MRC_STATUS_SUCCESS) {
+    ReportUsageStatus(status, "HAL_PublishVersion",
+                      std::format("31/0/{}", mrclib::to_string_view(&mrcName)));
+  }
+  return status;
 }
 
 int32_t MrcLibDsImpl::publishWpilibVersion(const struct WPI_String* version) {
   MRC_String mrcVersion = WPIStringToMRCString(version);
-  return MRC_Reporting_PublishWpilibVersion(&mrcVersion);
+  auto status = MRC_Reporting_PublishWpilibVersion(&mrcVersion);
+  ReportUsageStatus(status, "HAL_PublishWpilibVersion", "31/0/WPILib");
+  return status;
 }
 
 void MrcLibDsImpl::provideNewDataEventHandle(WPI_EventHandle handle) {

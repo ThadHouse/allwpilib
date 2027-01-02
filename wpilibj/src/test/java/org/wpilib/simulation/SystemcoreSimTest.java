@@ -202,6 +202,23 @@ class SystemcoreSimTest {
   }
 
   @Test
+  void testThrottled() {
+    SystemcoreSim.resetData();
+
+    LongCallback callback = new LongCallback();
+    try (CallbackStore cb = SystemcoreSim.registerThrottledCallback(callback, true)) {
+      assertTrue(callback.wasTriggered());
+      assertEquals(0L, callback.getSetValue());
+      for (long state : new long[] {1, -1, 0}) {
+        SystemcoreSim.setThrottled(state);
+        assertEquals(state, callback.getSetValue());
+        assertEquals(state, SystemcoreSim.getThrottled());
+        assertEquals(state, RobotController.getThrottled());
+      }
+    }
+  }
+
+  @Test
   void testRAMAvailable() {
     SystemcoreSim.resetData();
 

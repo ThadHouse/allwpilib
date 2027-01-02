@@ -257,6 +257,32 @@ class SystemcoreSim {
   static void SetCPUUtilization(double cpuUtilization);
 
   /**
+   * Register a callback to be run whenever the throttling state changes.
+   *
+   * @param callback the callback
+   * @param initialNotify whether to call the callback with the initial state
+   * @return the CallbackStore object associated with this callback
+   */
+  [[nodiscard]]
+  static std::unique_ptr<CallbackStore> RegisterThrottledCallback(
+      NotifyCallback callback, bool initialNotify);
+
+  /**
+   * Get the throttling state.
+   *
+   * @return 1 if throttled, 0 if unthrottled, or -1 for a system server error
+   */
+  static int64_t GetThrottled();
+
+  /**
+   * Define the throttling state.
+   *
+   * @param throttled 1 if throttled, 0 if unthrottled, or -1 for a system
+   *                  server error
+   */
+  static void SetThrottled(int64_t throttled);
+
+  /**
    * Register a callback to be run whenever the available RAM changes.
    *
    * @param callback the callback

@@ -171,6 +171,23 @@ void SystemcoreSim::SetCPUUtilization(double cpuUtilization) {
   HALSIM_SetSystemcoreCPUUtilization(cpuUtilization);
 }
 
+std::unique_ptr<CallbackStore> SystemcoreSim::RegisterThrottledCallback(
+    NotifyCallback callback, bool initialNotify) {
+  auto store = std::make_unique<CallbackStore>(
+      -1, callback, &HALSIM_CancelSystemcoreThrottledCallback);
+  store->SetUid(HALSIM_RegisterSystemcoreThrottledCallback(
+      &CallbackStoreThunk, store.get(), initialNotify));
+  return store;
+}
+
+int64_t SystemcoreSim::GetThrottled() {
+  return HALSIM_GetSystemcoreThrottled();
+}
+
+void SystemcoreSim::SetThrottled(int64_t throttled) {
+  HALSIM_SetSystemcoreThrottled(throttled);
+}
+
 std::unique_ptr<CallbackStore> SystemcoreSim::RegisterRAMAvailableCallback(
     NotifyCallback callback, bool initialNotify) {
   auto store = std::make_unique<CallbackStore>(

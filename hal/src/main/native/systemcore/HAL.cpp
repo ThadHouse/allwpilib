@@ -255,6 +255,19 @@ double HAL_GetCPUUtilization(int32_t* status) {
   return utilization;
 }
 
+int64_t HAL_GetThrottled(int32_t* status) {
+  wpi::hal::init::CheckInit();
+  int64_t throttled = 0;
+  MRC_Status mrcStatus = MRC_Systemcore_GetThrottled(&throttled);
+  // Return without an error while waiting for the first reading.
+  if (mrcStatus != MRC_STATUS_SUCCESS && mrcStatus != MRC_STATUS_NO_VALUE) {
+    *status = HAL_INCOMPATIBLE_STATE;
+    return 0;
+  }
+  *status = HAL_SUCCESS;
+  return throttled;
+}
+
 int64_t HAL_GetRAMAvailable(int32_t* status) {
   wpi::hal::init::CheckInit();
   int64_t bytes = 0;

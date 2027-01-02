@@ -33,6 +33,7 @@ class SystemcoreData {
   }
 
   HAL_SIMDATAVALUE_DEFINE_NAME(CPUUtilization)
+  HAL_SIMDATAVALUE_DEFINE_NAME(Throttled)
   HAL_SIMDATAVALUE_DEFINE_NAME(RAMAvailable)
   HAL_SIMDATAVALUE_DEFINE_NAME(StorageAvailable)
   HAL_SIMDATAVALUE_DEFINE_NAME(BrownoutCount)
@@ -62,6 +63,7 @@ class SystemcoreData {
       canBusMode[NUM_SYSTEMCORE_CAN_BUSES];
   SimDataValue<double, HAL_MakeDouble, GetCPUUtilizationName> cpuUtilization{
       0.0};
+  SimDataValue<int64_t, HAL_MakeLong, GetThrottledName> throttled{0};
   SimDataValue<int64_t, HAL_MakeLong, GetRAMAvailableName> ramAvailable{
       kDefaultRAMAvailable};
   SimDataValue<int64_t, HAL_MakeLong, GetStorageAvailableName> storageAvailable{

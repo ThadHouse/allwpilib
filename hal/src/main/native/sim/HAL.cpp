@@ -199,6 +199,11 @@ double HAL_GetCPUUtilization(int32_t* status) {
   return SimSystemcoreData->cpuUtilization;
 }
 
+int64_t HAL_GetThrottled(int32_t* status) {
+  *status = HAL_SUCCESS;
+  return SimSystemcoreData->throttled;
+}
+
 int64_t HAL_GetRAMAvailable(int32_t* status) {
   *status = HAL_SUCCESS;
   return SimSystemcoreData->ramAvailable;

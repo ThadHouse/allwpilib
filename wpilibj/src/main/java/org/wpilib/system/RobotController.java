@@ -256,6 +256,16 @@ public final class RobotController {
   }
 
   /**
+   * Get the latest Systemcore throttling state.
+   *
+   * @return 1 if throttled, 0 if unthrottled or awaiting the first reading, or -1 if the system
+   *     server encountered an exception
+   */
+  public static long getThrottled() {
+    return HAL.getThrottled();
+  }
+
+  /**
    * Get the amount of RAM currently available.
    *
    * @return available RAM in bytes

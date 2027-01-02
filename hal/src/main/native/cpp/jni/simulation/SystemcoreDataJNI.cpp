@@ -473,6 +473,57 @@ Java_org_wpilib_hardware_hal_simulation_SystemcoreDataJNI_setCPUUtilization
 
 /*
  * Class:     org_wpilib_hardware_hal_simulation_SystemcoreDataJNI
+ * Method:    registerThrottledCallback
+ * Signature: (Ljava/lang/Object;Z)I
+ */
+JNIEXPORT jint JNICALL
+Java_org_wpilib_hardware_hal_simulation_SystemcoreDataJNI_registerThrottledCallback
+  (JNIEnv* env, jclass, jobject callback, jboolean initialNotify)
+{
+  return sim::AllocateCallbackNoIndex(
+      env, callback, initialNotify,
+      &HALSIM_RegisterSystemcoreThrottledCallback);
+}
+
+/*
+ * Class:     org_wpilib_hardware_hal_simulation_SystemcoreDataJNI
+ * Method:    cancelThrottledCallback
+ * Signature: (I)V
+ */
+JNIEXPORT void JNICALL
+Java_org_wpilib_hardware_hal_simulation_SystemcoreDataJNI_cancelThrottledCallback
+  (JNIEnv* env, jclass, jint handle)
+{
+  return sim::FreeCallbackNoIndex(env, handle,
+                                  &HALSIM_CancelSystemcoreThrottledCallback);
+}
+
+/*
+ * Class:     org_wpilib_hardware_hal_simulation_SystemcoreDataJNI
+ * Method:    getThrottled
+ * Signature: ()J
+ */
+JNIEXPORT jlong JNICALL
+Java_org_wpilib_hardware_hal_simulation_SystemcoreDataJNI_getThrottled
+  (JNIEnv*, jclass)
+{
+  return HALSIM_GetSystemcoreThrottled();
+}
+
+/*
+ * Class:     org_wpilib_hardware_hal_simulation_SystemcoreDataJNI
+ * Method:    setThrottled
+ * Signature: (J)V
+ */
+JNIEXPORT void JNICALL
+Java_org_wpilib_hardware_hal_simulation_SystemcoreDataJNI_setThrottled
+  (JNIEnv*, jclass, jlong throttled)
+{
+  HALSIM_SetSystemcoreThrottled(throttled);
+}
+
+/*
+ * Class:     org_wpilib_hardware_hal_simulation_SystemcoreDataJNI
  * Method:    registerRAMAvailableCallback
  * Signature: (Ljava/lang/Object;Z)I
  */

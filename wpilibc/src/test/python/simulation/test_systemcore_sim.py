@@ -13,3 +13,14 @@ def test_can_bus_mode():
     SystemcoreSim.set_can_bus_mode(CANPort.CAN_S1, CANBusMode.OTHER)
     assert RobotController.get_can_bus_mode(CANPort.CAN_S1) == CANBusMode.OTHER
     assert SystemcoreSim.get_can_bus_mode(CANPort.CAN_D0) == CANBusMode.UNKNOWN
+
+
+def test_throttled():
+    SystemcoreSim.reset_data()
+    for state in (1, -1):
+        SystemcoreSim.set_throttled(state)
+        assert SystemcoreSim.get_throttled() == state
+        assert RobotController.get_throttled() == state
+
+    SystemcoreSim.reset_data()
+    assert RobotController.get_throttled() == 0

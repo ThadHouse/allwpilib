@@ -25,6 +25,7 @@ classes:
       SetBrownoutVoltages:
       GetCPUTemp:
       GetCPUUtilization:
+      GetThrottled:
       GetRAMAvailable:
       GetStorageAvailable:
       GetCANStatus:

@@ -30,6 +30,9 @@ classes:
       RegisterCPUUtilizationCallback:
       GetCPUUtilization:
       SetCPUUtilization:
+      RegisterThrottledCallback:
+      GetThrottled:
+      SetThrottled:
       RegisterRAMAvailableCallback:
       GetRAMAvailable:
       SetRAMAvailable:

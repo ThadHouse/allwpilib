@@ -167,6 +167,14 @@ class RobotController {
   static double GetCPUUtilization();
 
   /**
+   * Get the latest Systemcore throttling state.
+   *
+   * @return 1 if throttled, 0 if unthrottled or awaiting the first reading,
+   *     or -1 if the system server encountered an exception
+   */
+  static int64_t GetThrottled();
+
+  /**
    * Get the amount of RAM currently available.
    *
    * @return available RAM in bytes

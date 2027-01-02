@@ -11,12 +11,14 @@
 
 /**
  * Reports usage of a resource of interest.  Repeated calls for the same
- * resource name replace the previous report.
+ * resource name replace the previous report. The Driver Station reports
+ * an error if the resource name (including any instance suffix) exceeds
+ * 64 UTF-8 bytes and a warning if the data is truncated.
  *
  * @param resource       the used resource name; convention is to suffix with
  *                       "[instanceNum]" for multiple instances of the same
  *                       resource
- * @param data           arbitrary associated data string
+ * @param data           associated data, truncated to at most 32 UTF-8 bytes
  */
 inline void HAL_ReportUsage(std::string_view resource, std::string_view data) {
   WPI_String resourceStr = wpi::util::make_string(resource);
@@ -49,11 +51,13 @@ inline int32_t HAL_PublishWpilibVersion(std::string_view version) {
 
 /**
  * Reports usage of a resource of interest.  Repeated calls for the same
- * resource name replace the previous report.
+ * resource name replace the previous report. The Driver Station reports
+ * an error if the resource name (including any instance suffix) exceeds
+ * 64 UTF-8 bytes and a warning if the data is truncated.
  *
  * @param resource       the used resource name
  * @param instanceNumber an index that identifies the resource instance
- * @param data           arbitrary associated data string
+ * @param data           associated data, truncated to at most 32 UTF-8 bytes
  */
 void HAL_ReportUsage(std::string_view resource, int instanceNumber,
                      std::string_view data);

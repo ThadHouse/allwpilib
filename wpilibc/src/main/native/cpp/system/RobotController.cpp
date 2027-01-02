@@ -128,6 +128,13 @@ double RobotController::GetCPUUtilization() {
   return retVal;
 }
 
+int64_t RobotController::GetThrottled() {
+  int32_t status = 0;
+  int64_t retVal = HAL_GetThrottled(&status);
+  WPILIB_CheckErrorStatus(status, "GetThrottled");
+  return retVal;
+}
+
 int64_t RobotController::GetRAMAvailable() {
   int32_t status = 0;
   int64_t retVal = HAL_GetRAMAvailable(&status);

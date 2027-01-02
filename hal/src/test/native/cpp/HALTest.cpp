@@ -70,6 +70,7 @@ TEST_CASE("HALTest SystemcoreGettersClearStatus", "[hal]") {
   check(HAL_GetCommsDisableCount);
   check(HAL_GetBrownoutCount);
   check(HAL_GetCPUUtilization);
+  check(HAL_GetThrottled);
   check(HAL_GetRAMAvailable);
   check(HAL_GetStorageAvailable);
   check(HAL_GetVinVoltage);

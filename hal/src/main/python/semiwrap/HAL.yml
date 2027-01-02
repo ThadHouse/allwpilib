@@ -34,5 +34,6 @@ functions:
   HAL_GetCommsDisableCount:
   HAL_GetBrownoutCount:
   HAL_GetCPUUtilization:
+  HAL_GetThrottled:
   HAL_GetRAMAvailable:
   HAL_GetStorageAvailable:

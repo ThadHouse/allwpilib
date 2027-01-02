@@ -88,6 +88,15 @@ public class SystemcoreDataJNI extends JNIWrapper {
 
   public static native void setCPUUtilization(double cpuUtilization);
 
+  public static native int registerThrottledCallback(
+      NotifyCallback callback, boolean initialNotify);
+
+  public static native void cancelThrottledCallback(int uid);
+
+  public static native long getThrottled();
+
+  public static native void setThrottled(long throttled);
+
   public static native int registerRAMAvailableCallback(
       NotifyCallback callback, boolean initialNotify);
 
